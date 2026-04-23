@@ -1,0 +1,24 @@
+[
+  [
+    {
+      "type": "select-email",
+      "payload": 52
+    },
+    {
+      "type": "delete-selected"
+    }
+  ],
+  [
+    {
+      "type": "search",
+      "payload": "Nike"
+    },
+    {
+      "type": "select-email",
+      "payload": 52
+    },
+    {
+      "type": "delete-selected"
+    }
+  ]
+]
