@@ -26,8 +26,7 @@
       "description": "Perform a search with the given query.",
       "preconditions": {
         "modalOpen": false,
-        "composeOpen": false,
-        "searchInputNotEmpty": true
+        "composeOpen": false
       }
     },
     {
