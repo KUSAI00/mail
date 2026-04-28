@@ -1,0 +1,18 @@
+[
+  [
+    {
+      "type": "search",
+      "params": {
+        "query": "Nike"
+      }
+    },
+    {
+      "type": "select-all",
+      "params": {}
+    },
+    {
+      "type": "delete-selected",
+      "params": {}
+    }
+  ]
+]

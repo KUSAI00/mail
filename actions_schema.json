@@ -1,0 +1,423 @@
+{
+  "action_types": [
+    {
+      "name": "navigate",
+      "parameters": ["route"],
+      "description": "Navigate to a different view.",
+      "preconditions": {
+        "modalOpen": false,
+        "composeOpen": false
+      }
+    },
+    {
+      "name": "open-email",
+      "parameters": ["id"],
+      "description": "Open a specific email by ID.",
+      "preconditions": {
+        "modalOpen": false,
+        "composeOpen": false,
+        "emailOpen": false,
+        "currentView": {"not": "settings"}
+      }
+    },
+    {
+      "name": "search",
+      "parameters": ["query"],
+      "description": "Perform a search with the given query.",
+      "preconditions": {
+        "modalOpen": false,
+        "composeOpen": false
+      }
+    },
+    {
+      "name": "toggle-search-options",
+      "parameters": [],
+      "description": "Toggle the advanced search options panel.",
+      "preconditions": {
+        "modalOpen": false,
+        "composeOpen": false
+      }
+    },
+    {
+      "name": "advanced-search",
+      "parameters": [],
+      "description": "Perform a search using criteria from the search options panel.",
+      "preconditions": {
+        "searchOptionsOpen": true
+      }
+    },
+    {
+      "name": "compose",
+      "parameters": [],
+      "description": "Open the compose modal.",
+      "preconditions": {
+        "modalOpen": false,
+        "composeOpen": false
+      }
+    },
+    {
+      "name": "send-email",
+      "parameters": ["to", "subject", "body"],
+      "description": "Send the current email draft.",
+      "preconditions": {
+        "composeOpen": true
+      }
+    },
+    {
+      "name": "close-compose",
+      "parameters": [],
+      "description": "Close the compose modal.",
+      "preconditions": {
+        "composeOpen": true
+      }
+    },
+    {
+      "name": "minimize-compose",
+      "parameters": [],
+      "description": "Minimize or restore the compose modal.",
+      "preconditions": {
+        "composeOpen": true
+      }
+    },
+    {
+      "name": "discard-draft",
+      "parameters": [],
+      "description": "Discard the current draft and close compose.",
+      "preconditions": {
+        "composeOpen": true
+      }
+    },
+    {
+      "name": "attach-file",
+      "parameters": [],
+      "description": "Open file attachment dialog.",
+      "preconditions": {
+        "composeOpen": true
+      }
+    },
+    {
+      "name": "show-cc",
+      "parameters": [],
+      "description": "Show the Cc field in compose.",
+      "preconditions": {
+        "composeOpen": true,
+        "ccFieldVisible": false
+      }
+    },
+    {
+      "name": "show-bcc",
+      "parameters": [],
+      "description": "Show the Bcc field in compose.",
+      "preconditions": {
+        "composeOpen": true,
+        "bccFieldVisible": false
+      }
+    },
+    {
+      "name": "select-all",
+      "parameters": [],
+      "description": "Select all visible emails in the current list.",
+      "preconditions": {
+        "modalOpen": false,
+        "composeOpen": false,
+        "emailOpen": false,
+        "hasVisibleEmails": true
+      }
+    },
+    {
+      "name": "deselect-all",
+      "parameters": [],
+      "description": "Deselect all emails.",
+      "preconditions": {
+        "hasSelection": true
+      }
+    },
+    {
+      "name": "select-dropdown",
+      "parameters": [],
+      "description": "Open the selection filter dropdown.",
+      "preconditions": {
+        "modalOpen": false,
+        "composeOpen": false,
+        "emailOpen": false
+      }
+    },
+    {
+      "name": "archive-selected",
+      "parameters": [],
+      "description": "Archive selected emails or the current open email.",
+      "preconditions": {
+        "modalOpen": false,
+        "composeOpen": false,
+        "or": [
+          {"hasSelection": true},
+          {"emailOpen": true}
+        ]
+      }
+    },
+    {
+      "name": "delete-selected",
+      "parameters": [],
+      "description": "Move selected emails or the current open email to trash.",
+      "preconditions": {
+        "modalOpen": false,
+        "composeOpen": false,
+        "or": [
+          {"hasSelection": true},
+          {"emailOpen": true}
+        ]
+      }
+    },
+    {
+      "name": "mark-read-selected",
+      "parameters": [],
+      "description": "Mark selected emails or the current open email as read.",
+      "preconditions": {
+        "modalOpen": false,
+        "composeOpen": false,
+        "or": [
+          {"hasSelection": true},
+          {"emailOpen": true}
+        ]
+      }
+    },
+    {
+      "name": "mark-unread-selected",
+      "parameters": [],
+      "description": "Mark selected emails or the current open email as unread.",
+      "preconditions": {
+        "modalOpen": false,
+        "composeOpen": false,
+        "or": [
+          {"hasSelection": true},
+          {"emailOpen": true}
+        ]
+      }
+    },
+    {
+      "name": "spam-selected",
+      "parameters": [],
+      "description": "Mark selected emails or current email as spam.",
+      "preconditions": {
+        "modalOpen": false,
+        "composeOpen": false,
+        "or": [
+          {"hasSelection": true},
+          {"emailOpen": true}
+        ]
+      }
+    },
+    {
+      "name": "snooze-selected",
+      "parameters": [],
+      "description": "Open snooze picker for selected or current email.",
+      "preconditions": {
+        "modalOpen": false,
+        "composeOpen": false,
+        "or": [
+          {"hasSelection": true},
+          {"emailOpen": true}
+        ]
+      }
+    },
+    {
+      "name": "label-selected",
+      "parameters": [],
+      "description": "Open label picker for selected or current email.",
+      "preconditions": {
+        "modalOpen": false,
+        "composeOpen": false,
+        "or": [
+          {"hasSelection": true},
+          {"emailOpen": true}
+        ]
+      }
+    },
+    {
+      "name": "move-to-selected",
+      "parameters": [],
+      "description": "Open move-to picker for selected or current email.",
+      "preconditions": {
+        "modalOpen": false,
+        "composeOpen": false,
+        "or": [
+          {"hasSelection": true},
+          {"emailOpen": true}
+        ]
+      }
+    },
+    {
+      "name": "refresh",
+      "parameters": [],
+      "description": "Refresh the current view.",
+      "preconditions": {
+        "modalOpen": false,
+        "composeOpen": false,
+        "emailOpen": false,
+        "currentView": {"not": "settings"}
+      }
+    },
+    {
+      "name": "back-to-list",
+      "parameters": [],
+      "description": "Go back to the list view from email detail.",
+      "preconditions": {
+        "emailOpen": true,
+        "modalOpen": false,
+        "composeOpen": false
+      }
+    },
+    {
+      "name": "reply",
+      "parameters": ["emailId"],
+      "description": "Reply to the specified email.",
+      "preconditions": {
+        "emailOpen": true,
+        "modalOpen": false,
+        "composeOpen": false
+      }
+    },
+    {
+      "name": "reply-all",
+      "parameters": ["emailId"],
+      "description": "Reply all to the specified email.",
+      "preconditions": {
+        "emailOpen": true,
+        "modalOpen": false,
+        "composeOpen": false
+      }
+    },
+    {
+      "name": "forward",
+      "parameters": ["emailId"],
+      "description": "Forward the specified email.",
+      "preconditions": {
+        "emailOpen": true,
+        "modalOpen": false,
+        "composeOpen": false
+      }
+    },
+    {
+      "name": "empty-trash",
+      "parameters": [],
+      "description": "Permanently delete all messages in Trash.",
+      "preconditions": {
+        "currentView": "trash",
+        "emailOpen": false,
+        "modalOpen": false,
+        "composeOpen": false
+      }
+    },
+    {
+      "name": "empty-spam",
+      "parameters": [],
+      "description": "Permanently delete all messages in Spam.",
+      "preconditions": {
+        "currentView": "spam",
+        "emailOpen": false,
+        "modalOpen": false,
+        "composeOpen": false
+      }
+    },
+    {
+      "name": "next-page",
+      "parameters": [],
+      "description": "Go to the next page of emails.",
+      "preconditions": {
+        "hasNextPage": true,
+        "emailOpen": false,
+        "modalOpen": false,
+        "composeOpen": false
+      }
+    },
+    {
+      "name": "prev-page",
+      "parameters": [],
+      "description": "Go to the previous page of emails.",
+      "preconditions": {
+        "hasPrevPage": true,
+        "emailOpen": false,
+        "modalOpen": false,
+        "composeOpen": false
+      }
+    },
+    {
+      "name": "open-settings",
+      "parameters": [],
+      "description": "Navigate to the settings page.",
+      "preconditions": {
+        "modalOpen": false,
+        "composeOpen": false,
+        "currentView": {"not": "settings"}
+      }
+    },
+    {
+      "name": "save-settings",
+      "parameters": [],
+      "description": "Save changes in the settings page.",
+      "preconditions": {
+        "currentView": "settings",
+        "modalOpen": false
+      }
+    },
+    {
+      "name": "cancel-settings",
+      "parameters": [],
+      "description": "Cancel changes and exit settings.",
+      "preconditions": {
+        "currentView": "settings",
+        "modalOpen": false
+      }
+    },
+    {
+      "name": "change-settings-tab",
+      "parameters": ["tab"],
+      "description": "Switch to a different settings tab.",
+      "preconditions": {
+        "currentView": "settings",
+        "modalOpen": false
+      }
+    },
+    {
+      "name": "toggle-sidebar",
+      "parameters": [],
+      "description": "Toggle the sidebar visibility.",
+      "preconditions": {
+        "modalOpen": false
+      }
+    },
+    {
+      "name": "toggle-labels",
+      "parameters": [],
+      "description": "Toggle the labels section in sidebar.",
+      "preconditions": {
+        "modalOpen": false
+      }
+    },
+    {
+      "name": "create-label",
+      "parameters": [],
+      "description": "Open the create label dialog.",
+      "preconditions": {
+        "modalOpen": false,
+        "sidebarLabelsExpanded": true
+      }
+    },
+    {
+      "name": "modal-confirm",
+      "parameters": ["label"],
+      "description": "Confirm the action in the current modal.",
+      "preconditions": {
+        "modalOpen": true
+      }
+    },
+    {
+      "name": "close-modal",
+      "parameters": [],
+      "description": "Close any open generic modal.",
+      "preconditions": {
+        "modalOpen": true
+      }
+    }
+  ]
+}
